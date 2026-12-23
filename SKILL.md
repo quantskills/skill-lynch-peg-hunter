@@ -1,6 +1,45 @@
 ---
-name: lynch-peg-hunter
-description: 当需要开发或调用 Peter Lynch PEG 成长股筛选、评分与轻量回测展示时，使用此 skill。该 BUILD 提供 PEG 估值、盈利成长、现金流质量、可选分析师一致性和风险阻断能力，可被 agent 或 Alpha 调用。
+name: skill-lynch-peg-hunter
+description: Screen and score A-share growth equities using Peter Lynch PEG valuation, earnings growth, cash-flow quality, optional analyst consensus, risk gates, and lightweight backtests. Use when running PEG growth stock screening or querying pre-built scores.
+quantSkills:
+  schema_version: "2.0.0"
+  organization: quantskills
+  organization_url: https://github.com/quantskills
+  repository: skill-lynch-peg-hunter
+  repository_url: https://github.com/quantskills/skill-lynch-peg-hunter
+  project_type: skill
+  license: GPL-3.0-only
+  maintainer: LiangShuYuan / 王哲
+  catalog:
+    category: "06"
+    subcategory: 06.investor-research-models
+  workflow:
+    primary_stage: factor-screening
+    workflow_stages:
+    - data-ingestion
+    - factor-screening
+    - backtesting
+    - evaluation
+  tags:
+  - peter-lynch
+  - peg-ratio
+  - growth-investing
+  - a-share
+  - fundamental-screening
+  requires: []
+  summary_zh: 基于彼得·林奇 PEG 估值、盈利成长、现金流质量与风险阻断规则进行 A 股成长股筛选、评分与轻量回测。
+  summary_en: Screens and scores A-share growth stocks using Peter Lynch PEG valuation, earnings growth, cash-flow quality, and risk gates.
+  status: active
+  validation_level: listed
+  maintainer_type: community
+  platforms:
+  - cursor
+  - claude-code
+  - codex
+  - hermes
+  - openclaw
+  interface:
+    mode: natural-language
 ---
 
 # Peter Lynch PEG 成长股 Hunter
@@ -114,3 +153,14 @@ python scripts/generate_html_report.py --output-dir backtest-output
 - `python scripts/test.py` 必须通过正常输入、缺字段、空数据、未来函数防护、PEG 回退和输出契约检查。
 - live 模式运行前必须配置 `PANDA_DATA_USERNAME` 和 `PANDA_DATA_PASSWORD`。
 - 正式验收仍需补充 3-5 分钟 `demo.mp4` 跑通视频。
+
+## 风险边界、社区声明与开源协议
+
+- **数据来源**：A-share daily valuation, financial statements, and optional analyst consensus tables from PandaData (`references/api_guide.md`); pre-computed outputs in `production/`.
+- **核心假设**：Historical and consensus earnings growth rates reasonably approximate medium-term fundamental compounding and PEG thresholds separate GARP from overvalued growth.
+- **关键参数**：PEG upper/lower bounds, minimum ROE/cash-flow ratios, debt/risk-gate cutoffs, and monthly rebalance parameters.
+- **适用限制**：PEG screening can misclassify cyclical earnings peaks as cheap growth and depends on financial reporting timeliness.
+- **风险边界**：Fundamental research and educational screening framework only; historical backtest curves do not guarantee future equity returns.
+- **非投资建议声明**：本仓库内容仅用于量化研究与教育学习，**不构成任何投资建议**、交易要约或收益承诺；历史回测与样本研究不代表未来表现。
+- **社区项目状态**：本项目由量枢院（PandaAI 生态下的 AI 量化研究共创社区，非 QuantSkills 下属机构）成员 **王哲** 共创贡献，属于 QuantSkills 社区项目（Community Project），未宣称获得 QuantSkills 官方认证或背书。
+- **开源协议**：本项目采用 [GNU GPL-3.0-only](LICENSE) 开源协议。
